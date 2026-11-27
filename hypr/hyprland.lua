@@ -171,8 +171,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
 
     -- Wallpaper
-    hl.exec_cmd("swaybg -i /home/laub/Images/walls/klein-1.png -m fill")
-
+    hl.exec_cmd("swaybg -i /home/magis/Images/walls/klein-1.png -m fill")
     -- Waybar
     hl.exec_cmd("waybar")
     

@@ -12,4 +12,4 @@ PS1='[\u@\h \w]\$ '
 set bell-style none
 
 # Created by `pipx` on 2026-11-01 19:31:21
-export PATH="/home/laub/.local/bin:$PATH"
+export PATH="/home/magis/.local/bin:$PATH"
