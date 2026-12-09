@@ -2,15 +2,29 @@
 set -e
 
 dotspath="/home/magis/foo/fooldots"
+cmds=(
+    "-e <repo-rpath> , (open editor in fooldots)"
+    "-m <source-path> <repo-rpath> , (move config file to fooldots and create a symlink)"
+    "-f/d <file/dir-repo-rpath> <link-path> , (create symlink to new config file/directory in fooldots)"
+    "-h , (show this usage message)"
+    "-s , (edit script source code)"
+    "-b <external-commands...>"
+    "<git-args...>"
+)
 
 usage() {
-    printf "Usage: $(basename "$0") \n     -e <repo-rpath> , (open editor in fooldots)\n     -m <source-path> <repo-rpath> , (move config file to fooldots and create a symlink)\n     -f/d <file/dir-repo-rpath> <link-path> , (create symlink to new config file/directory in fooldots)\n     -s (edit script source code)\n     -b <external-commands...>\n      <git-args...>\n" >&2
+    printf "Usage: %s <cmd> <args...>\n" $(basename "$0") >&2
+
+    for cmd in "${cmds[@]}"; do
+        printf "    %s\n" "$cmd" >&2
+    done
+
     exit 2
 }
 
 case "${1-}" in
     -e)
-        (($# == 2)) || exec nvim -- "$dotspath"
+        (($# <= 2)) || usage
         exec nvim -- "$dotspath/$2"
         ;;
 
@@ -51,10 +65,15 @@ case "${1-}" in
         exec nvim -- "$0"
         ;;
 
+    -h)
+        usage
+        ;;
+
     *)
     	(($#)) || usage
         cd -- "$dotspath"
         if [ $1 == "-b" ]; then
+            (($# >= 2)) || usage
             exec "${@:2}"
         else
             exec git "$@"
